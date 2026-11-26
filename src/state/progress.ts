@@ -46,7 +46,7 @@ export const useProgress = create<ProgressState>()(
       xp: 0,
       quiz: {},
       checklists: {},
-      daw: 'reaper',
+      daw: 'bandlab',
       earStreak: { last: '', days: 0, best: 0 },
       earStats: {},
       log: [],

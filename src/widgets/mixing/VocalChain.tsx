@@ -311,7 +311,7 @@ function Body({ song, start = 'shuffled' }: { song: DemoSong; start?: string }) 
             <Label>Insert order · drag cards (or use ▲▼)</Label>
             <span className="font-mono text-[10px] text-faint">vox in ↓</span>
           </div>
-          <div className="relative space-y-1.5 touch-none" onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}>
+          <div className="relative space-y-1.5" onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}>
             <div className="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-yellow/50 via-amber/30 to-cyan/50 pointer-events-none" />
             {order.map((id, i) => {
               const c = CARDS[id];
@@ -324,7 +324,7 @@ function Body({ song, start = 'shuffled' }: { song: DemoSong; start?: string }) 
                     rowEls.current[id] = el;
                   }}
                   onPointerDown={onPointerDown(id)}
-                  className={`relative flex items-center gap-2.5 rounded-xl border pl-2 pr-1.5 py-1.5 cursor-grab active:cursor-grabbing select-none transition-[box-shadow,transform,background] duration-150 ${
+                  className={`relative flex items-center gap-2.5 rounded-xl border pl-2 pr-1.5 py-1.5 cursor-grab active:cursor-grabbing select-none touch-none transition-[box-shadow,transform,background] duration-150 ${
                     dragging ? 'scale-[1.02] z-10' : ''
                   } ${sel === id ? 'bg-panel-3' : 'bg-panel-2/70 hover:bg-panel-3/70'}`}
                   style={{
