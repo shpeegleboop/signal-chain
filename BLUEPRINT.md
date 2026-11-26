@@ -1223,7 +1223,7 @@ mid.save('boombap_92bpm.mid')
 | Name | **SIGNAL PATH** | ✅ chosen |
 | Visual style | **Dark Neon Analog**: night-studio shell, glowing VU meters, amber tube glow, chrome knobs, CRT-glow scopes. Blueprint-line diagrams for explainers. Dark is the default theme; light "daylight studio" theme later. | ✅ chosen |
 | Primary user | Strong guitarist, no PC yet, phone + podcast USB mic, any DAW (see §1) | Shapes everything below |
-| Device priority | **Responsive, phone-first for reading/drills/theory; desktop-enhanced for heavy widgets.** Every lesson must be usable on a phone; some widgets show a "best on a bigger screen" note. | The user learns on a phone until the PC arrives |
+| Device priority | **Desktop web app first** (~1280–1440px). Mobile rendering is a bonus: don't break it, but don't optimize for it. | Decided 2026-11-26 |
 | Main track | **Phone & USB-mic path** (§3.7b) is the default; the interface path is a "Level Up" track | Matches real gear |
 | Framework | **Vite + React 18 + TypeScript** SPA, routes prerendered later if needed | Fast dev, huge ecosystem, widgets are client-side anyway |
 | Styling | Tailwind CSS + CSS-variable design tokens (colors defined once on `:root`) | Fast to theme Neon Analog |
@@ -1318,7 +1318,9 @@ Each session ends with something you can open and play with. Sessions marked �
 
 **Decided:** name (SIGNAL PATH), style (Dark Neon Analog), audience (guitarist, no PC, phone/USB mic, any DAW), audio sourcing (synth → CC0 → home recordings later), stack (R0), local-first, DAW Lens waves (R0).
 
-**Still open:**
+**Also decided (2026-11-26):** hosting deferred; mic model deferred; desktop-first; content and visuals are the priority. Local git repo initialized (no remote).
+
+**Still open (deferred by owner):**
 1. Should the build be phone-first throughout, or desktop-first with phone-friendly reading? (Default above: phone-first content, desktop-enhanced heavy widgets.)
 2. Which podcast mic is it (model)? USB-only or USB/XLR hybrid changes the "Level Up" advice and the mic-specific lesson.
 3. AI features: skip for v1, BYO Anthropic API key in settings, or a small hosted proxy (needs a host + budget)?

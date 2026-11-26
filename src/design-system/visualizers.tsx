@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, type ReactNode } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { useRaf } from './controls';
 
 /* ------------------------------------------------------------------ */
@@ -41,12 +41,26 @@ function useCanvas(width: number, height: number) {
 
 /** Measures a container's width so canvases can be responsive */
 export function useWidth<T extends HTMLElement>(fallback = 600) {
-  const ref = useRef<T>(null);
+  // Callback ref (with a .current mirror) so elements that mount AFTER the first render
+  // (e.g. behind a loading state) are still measured.
+  const [el, setEl] = useState<T | null>(null);
+  const ref = useMemo(() => {
+    const fn = ((node: T | null) => {
+      fn.current = node;
+      setEl(node);
+    }) as ((node: T | null) => void) & { current: T | null };
+    fn.current = null;
+    return fn;
+  }, []);
   const wRef = useRef(fallback);
   const [, force] = useStateForce();
   useEffect(() => {
-    const el = ref.current;
     if (!el) return;
+    const initial = Math.floor(el.getBoundingClientRect().width);
+    if (initial > 0 && initial !== wRef.current) {
+      wRef.current = initial;
+      force();
+    }
     const ro = new ResizeObserver(([e]) => {
       const w = Math.floor(e.contentRect.width);
       if (w > 0 && w !== wRef.current) {
@@ -56,7 +70,7 @@ export function useWidth<T extends HTMLElement>(fallback = 600) {
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [force]);
+  }, [el, force]);
   return [ref, wRef.current] as const;
 }
 function useStateForce() {

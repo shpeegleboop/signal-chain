@@ -30,6 +30,9 @@ export class Channel {
     this.clipGain = ctx.createGain();
     this.fader = ctx.createGain();
     this.panner = ctx.createStereoPanner();
+    // Mono-sum into the panner so pan uses an equal-power pan law (not stereo balance).
+    this.panner.channelCount = 1;
+    this.panner.channelCountMode = 'explicit';
     this.gate = ctx.createGain();
     this.analyser = ctx.createAnalyser();
     this.analyser.fftSize = 1024;

@@ -95,7 +95,7 @@ Use in a lesson: `{ type: 'widget', widget: 'physics-oscillator', props: { start
 
 ### Widget rules
 - **Audio hygiene:** PowerGate wrapper; connect to `engine.input`; ramp gains with `setTargetAtTime` (no clicks); register `engine.onStopAll`; disconnect/stop everything on unmount. Keep levels sane (oscillators ≤ 0.25 gain; the master has a safety limiter but don't lean on it).
-- **StrictMode is on:** effects run twice in dev. Create nodes in `useMemo` or create in an effect and clean up properly. Never assume a single mount.
+- **StrictMode is OFF** (it tore down Web Audio nodes built in useMemo). Still clean up on unmount.
 - **Tone.js** is available and shares the context. Connect Tone nodes with `.connect(engine.input)`, not `.toDestination()`. Dispose them on unmount. For transport-based sequencing use `Tone.getTransport()`, but stop/cancel it on unmount and in onStopAll (other widgets may use it; it's fine since only one lesson page is visible at a time).
 - **Visuals:** Dark Neon Analog. Use `Panel` as the outer shell, design-system controls, canvases for anything animated (via `useRaf`; never setState every frame, use `useThrottledState` for readouts). Use the frequency-band colors (`bandColor(freq)`) whenever frequency appears. Glows via `box-shadow`/`text-shadow` with the token colors. Labels: small uppercase tracking-wide `text-dim`. Numbers: `font-mono`.
 - **Must be fun:** each widget should have a goal, feedback or a "whoa" moment: a challenge mode, score, before/after toggle, or a surprising reveal. Explain what's happening in a 1–2 line status/insight text that updates with the controls ("You've cut 6 dB at 300 Hz: the mud is clearing").
